@@ -1,0 +1,6 @@
+{
+  "name": "CareNexus",
+  "description": "Intelligent Patient Trigger Alert Notification Platform connecting patients, doctors, and administrators with AI-assisted symptom assessment, triage workflows, and emergency alert tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
