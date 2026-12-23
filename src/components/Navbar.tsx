@@ -40,7 +40,7 @@ export default function Navbar({ currentView, onNavigate, user, onLogout }: Navb
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur border-b border-[#DCE6F1]">
+    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur border-b border-[#D6E3F0]">
       <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Brand logo & wordmark */}
         <button
@@ -63,8 +63,8 @@ export default function Navbar({ currentView, onNavigate, user, onLogout }: Navb
                 onClick={() => handleNav(item.view)}
                 className={`text-sm font-medium whitespace-nowrap shrink-0 pb-1 border-b-2 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB] ${
                   active
-                    ? 'text-[#102A43] border-[#2563EB]'
-                    : 'text-[#486581] border-transparent hover:text-[#102A43] hover:border-[#BCCCDC]'
+                    ? 'text-[#0F172A] border-[#0D9488]'
+                    : 'text-[#486581] border-transparent hover:text-[#2563EB] hover:border-[#93C5FD]'
                 }`}
               >
                 {item.label}
@@ -91,7 +91,7 @@ export default function Navbar({ currentView, onNavigate, user, onLogout }: Navb
             <button
               type="button"
               onClick={() => handleNav('auth')}
-              className="px-4 py-2 text-sm font-medium text-white bg-[#2563EB] rounded-lg hover:bg-[#1D4ED8] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB]"
+              className="btn-care-primary px-4 py-2 text-sm font-semibold text-white rounded-lg whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2563EB]"
             >
               Sign In
             </button>

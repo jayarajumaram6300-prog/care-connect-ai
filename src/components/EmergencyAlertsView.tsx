@@ -110,17 +110,21 @@ export default function EmergencyAlertsView({
   }
 
   return (
-    <div className="max-w-[1200px] mx-auto px-6 py-10 lg:py-14 space-y-10">
-      <div className="border-b border-[#DCE6F1] pb-6">
-        <p className="text-sm font-medium text-[#DC2626] mb-1">Authorized Escalation Queue</p>
-        <h1 className="text-3xl font-bold text-[#102A43] tracking-tight">
-          Emergency Alert Management
-        </h1>
-        <p className="text-sm text-[#486581] mt-2 max-w-2xl">
-          Alerts recorded here are queued directly inside the CareNexus Doctor Dashboard for
-          authorized review, acknowledgement, and escalation tracking.
-        </p>
-      </div>
+    <div>
+      <section className="bg-gradient-to-r from-[#FFF5F5] via-white to-[#FFF7ED] border-b border-[#FECACA]/70">
+        <div className="max-w-[1200px] mx-auto px-6 py-9">
+          <p className="text-sm font-semibold text-[#DC2626] mb-1">Authorized Escalation Queue</p>
+          <h1 className="text-3xl font-bold text-[#102A43] tracking-tight">
+            Emergency Alert Management
+          </h1>
+          <p className="text-sm text-[#486581] mt-2 max-w-2xl">
+            Alerts recorded here are queued directly inside the CareNexus Doctor Dashboard for
+            authorized review, acknowledgement, and escalation tracking.
+          </p>
+        </div>
+      </section>
+
+      <div className="max-w-[1200px] mx-auto px-6 py-10 space-y-10">
 
       {/* Honest safety disclaimer banner */}
       <div className="p-4 bg-[#FEF2F2] border border-[#FECACA] rounded-xl flex items-start gap-3 text-sm text-[#7F1D1D]">
@@ -315,6 +319,7 @@ export default function EmergencyAlertsView({
           </div>
         )}
       </section>
+      </div>
     </div>
   );
 }

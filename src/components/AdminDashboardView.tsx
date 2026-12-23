@@ -266,34 +266,40 @@ export default function AdminDashboardView({
   }
 
   return (
-    <div className="max-w-[1200px] mx-auto px-6 py-10 lg:py-14 space-y-8">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#DCE6F1] pb-6">
-        <div>
-          <p className="text-sm font-medium text-[#2563EB] mb-1">Governance & Reporting</p>
-          <h1 className="text-3xl font-bold text-[#102A43] tracking-tight">Admin Dashboard</h1>
+    <div>
+      <section className="bg-care-navy text-white">
+        <div className="max-w-[1200px] mx-auto px-6 py-9 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p className="text-sm font-semibold text-[#2DD4BF] mb-1">Governance & Reporting</p>
+            <h1 className="text-3xl font-bold text-white tracking-tight">Admin Dashboard</h1>
+          </div>
+          <div className="flex items-center gap-1 p-1 bg-white/10 border border-white/15 rounded-lg w-fit">
+            {(
+              [
+                ['overview', 'Overview'],
+                ['users', 'Users & Doctors'],
+                ['inquiries', 'Contact Inbox'],
+                ['audit', 'Audit Logs'],
+              ] as const
+            ).map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setTab(key)}
+                className={`px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer whitespace-nowrap transition-colors ${
+                  tab === key
+                    ? 'bg-[#2DD4BF] text-[#0F172A] font-semibold'
+                    : 'text-[#E2E8F0] hover:text-white'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
-        <div className="flex items-center gap-1 p-1 bg-white border border-[#DCE6F1] rounded-lg w-fit">
-          {(
-            [
-              ['overview', 'Overview'],
-              ['users', 'Users & Doctors'],
-              ['inquiries', 'Contact Inbox'],
-              ['audit', 'Audit Logs'],
-            ] as const
-          ).map(([key, label]) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => setTab(key)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer whitespace-nowrap ${
-                tab === key ? 'bg-[#102A43] text-white' : 'text-[#486581] hover:text-[#102A43]'
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
+      </section>
+
+      <div className="max-w-[1200px] mx-auto px-6 py-10 space-y-8">
 
       {error && (
         <div className="p-4 text-sm text-[#DC2626] bg-[#FEF2F2] border border-[#FECACA] rounded-lg">
@@ -590,6 +596,7 @@ export default function AdminDashboardView({
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

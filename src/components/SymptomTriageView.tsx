@@ -205,28 +205,32 @@ export default function SymptomTriageView({
   }
 
   return (
-    <div className="max-w-[1200px] mx-auto px-6 py-10 lg:py-14 space-y-12">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#DCE6F1] pb-6">
-        <div>
-          <p className="text-sm font-medium text-[#0D9488] mb-1">
-            Symptom Intake & Triage Assessment
-          </p>
-          <h1 className="text-3xl font-bold text-[#102A43] tracking-tight">
-            AI-Assisted Symptom Checker
-          </h1>
-          <p className="text-sm text-[#486581] mt-2 max-w-2xl">
-            Submit current symptoms for structured urgency categorization and suggested next
-            steps. Results are informational only and are not a medical diagnosis.
-          </p>
+    <div>
+      <section className="bg-care-header border-b border-[#D6E3F0]">
+        <div className="max-w-[1200px] mx-auto px-6 py-9 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p className="text-sm font-semibold text-[#0D9488] mb-1">
+              Symptom Intake & Triage Assessment
+            </p>
+            <h1 className="text-3xl font-bold text-[#102A43] tracking-tight">
+              AI-Assisted Symptom Checker
+            </h1>
+            <p className="text-sm text-[#486581] mt-2 max-w-2xl">
+              Submit current symptoms for structured urgency categorization and suggested next
+              steps. Results are informational only and are not a medical diagnosis.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('alerts')}
+            className="px-4 py-2 text-sm font-semibold text-white bg-[#DC2626] rounded-lg hover:bg-[#B91C1C] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
+          >
+            Trigger Emergency Alert
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => onNavigate('alerts')}
-          className="px-4 py-2 text-sm font-semibold text-[#DC2626] bg-white border border-[#FECACA] rounded-lg hover:bg-[#FEF2F2] whitespace-nowrap shrink-0 cursor-pointer"
-        >
-          Trigger Emergency Alert
-        </button>
-      </div>
+      </section>
+
+      <div className="max-w-[1200px] mx-auto px-6 py-10 space-y-12">
 
       {/* Main Split: Intake Form + Result Panel */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -536,6 +540,7 @@ export default function SymptomTriageView({
           </div>
         )}
       </section>
+      </div>
     </div>
   );
 }

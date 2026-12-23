@@ -357,126 +357,127 @@ export default function AuthView({
   }
 
   return (
-    <div className="max-w-[1040px] mx-auto px-6 py-12 lg:py-16">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        {/* Left intro */}
-        <div className="lg:col-span-5">
-          <div className="mb-5">
-            <CareNexusLogo size="lg" />
-          </div>
-          <p className="text-sm font-medium text-[#2563EB] mb-2">Account Access</p>
-          <h1 className="text-3xl font-bold text-[#102A43] tracking-tight mb-4">
-            {tab === 'login' ? 'Sign in to your care portal' : 'Register a patient account'}
-          </h1>
-          <p className="text-sm text-[#486581] leading-relaxed mb-8">
-            Patients can submit symptoms, track AI-assisted triage assessments, and record
-            urgent alerts. Authorized doctors sign in with administrator-provisioned
-            credentials to review flagged cases.
-          </p>
+    <div className="bg-care-hero min-h-[calc(100vh-160px)]">
+      <div className="max-w-[1040px] mx-auto px-6 py-12 lg:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Left intro */}
+          <div className="lg:col-span-5">
+            <div className="mb-5">
+              <CareNexusLogo size="lg" />
+            </div>
+            <p className="text-sm font-semibold text-[#0D9488] mb-2">Account Access</p>
+            <h1 className="text-3xl font-bold text-[#102A43] tracking-tight mb-4">
+              {tab === 'login' ? 'Sign in to your care portal' : 'Register a patient account'}
+            </h1>
+            <p className="text-sm text-[#486581] leading-relaxed mb-8">
+              Patients can submit symptoms, track AI-assisted triage assessments, and record
+              urgent alerts. Authorized doctors sign in with administrator-provisioned
+              credentials to review flagged cases.
+            </p>
 
-          <div className="space-y-4 border-t border-[#DCE6F1] pt-6 text-sm text-[#486581]">
-            <div className="flex items-start gap-2.5">
-              <ShieldCheck className="w-4 h-4 text-[#0D9488] mt-0.5 shrink-0" />
-              <span>Passwords are salted and hashed with scrypt before storage in PostgreSQL.</span>
+            <div className="space-y-4 border-t border-[#D6E3F0] pt-6 text-sm text-[#486581]">
+              <div className="flex items-start gap-2.5">
+                <ShieldCheck className="w-4 h-4 text-[#0D9488] mt-0.5 shrink-0" />
+                <span>Passwords are salted and hashed with scrypt before storage in PostgreSQL.</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <ShieldCheck className="w-4 h-4 text-[#2563EB] mt-0.5 shrink-0" />
+                <span>Session tokens stay strictly in memory and expire automatically.</span>
+              </div>
+              <p className="text-xs text-[#627D98] pt-2">
+                Need an administrator session? Open the{' '}
+                <button
+                  type="button"
+                  onClick={() => onNavigate('admin')}
+                  className="text-[#2563EB] font-medium hover:underline cursor-pointer"
+                >
+                  Admin Console
+                </button>{' '}
+                to unlock or provision doctor accounts.
+              </p>
             </div>
-            <div className="flex items-start gap-2.5">
-              <ShieldCheck className="w-4 h-4 text-[#0D9488] mt-0.5 shrink-0" />
-              <span>Session tokens stay strictly in memory and expire automatically.</span>
-            </div>
-            <p className="text-xs text-[#627D98] pt-2">
-              Need an administrator session? Open the{' '}
+          </div>
+
+          {/* Right form card */}
+          <div className="lg:col-span-7 bg-white border border-[#D6E3F0] rounded-2xl p-6 sm:p-8 shadow-sm shadow-[#102A43]/5">
+            <div className="flex items-center gap-1 p-1 bg-[#EFF6FF] rounded-lg mb-6 w-fit">
               <button
                 type="button"
-                onClick={() => onNavigate('admin')}
-                className="text-[#2563EB] font-medium hover:underline cursor-pointer"
+                onClick={() => {
+                  setTab('login');
+                  setError('');
+                }}
+                className={`px-4 py-2 text-sm font-medium rounded-md transition-colors cursor-pointer ${
+                  tab === 'login'
+                    ? 'bg-white text-[#102A43] shadow-sm'
+                    : 'text-[#486581] hover:text-[#102A43]'
+                }`}
               >
-                Admin Console
-              </button>{' '}
-              to unlock or provision doctor accounts.
-            </p>
-          </div>
-        </div>
-
-        {/* Right form card */}
-        <div className="lg:col-span-7 bg-white border border-[#DCE6F1] rounded-xl p-6 sm:p-8">
-          <div className="flex items-center gap-1 p-1 bg-[#F5F8FC] rounded-lg mb-6 w-fit">
-            <button
-              type="button"
-              onClick={() => {
-                setTab('login');
-                setError('');
-              }}
-              className={`px-4 py-2 text-sm font-medium rounded-md transition-colors cursor-pointer ${
-                tab === 'login'
-                  ? 'bg-white text-[#102A43] shadow-sm'
-                  : 'text-[#627D98] hover:text-[#102A43]'
-              }`}
-            >
-              Sign In
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setTab('register');
-                setError('');
-              }}
-              className={`px-4 py-2 text-sm font-medium rounded-md transition-colors cursor-pointer ${
-                tab === 'register'
-                  ? 'bg-white text-[#102A43] shadow-sm'
-                  : 'text-[#627D98] hover:text-[#102A43]'
-              }`}
-            >
-              Patient Registration
-            </button>
-          </div>
-
-          {error && (
-            <div className="mb-5 p-3.5 text-sm text-[#DC2626] bg-[#FEF2F2] border border-[#FECACA] rounded-lg">
-              {error}
-            </div>
-          )}
-          {success && (
-            <div className="mb-5 p-3.5 text-sm text-[#16A34A] bg-[#F0FDF4] border border-[#BBF7D0] rounded-lg">
-              {success}
-            </div>
-          )}
-
-          {tab === 'login' ? (
-            <form onSubmit={handleLogin} className="space-y-4">
-              <div>
-                <label className="block text-xs font-medium text-[#334E68] mb-1.5">
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  required
-                  value={loginEmail}
-                  onChange={(e) => setLoginEmail(e.target.value)}
-                  placeholder="you@example.com"
-                  className="w-full px-3.5 py-2.5 text-sm border border-[#BCCCDC] rounded-lg focus:outline-none focus:border-[#2563EB]"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-medium text-[#334E68] mb-1.5">
-                  Password
-                </label>
-                <input
-                  type="password"
-                  required
-                  value={loginPassword}
-                  onChange={(e) => setLoginPassword(e.target.value)}
-                  placeholder="Enter your password"
-                  className="w-full px-3.5 py-2.5 text-sm border border-[#BCCCDC] rounded-lg focus:outline-none focus:border-[#2563EB]"
-                />
-              </div>
-              <button
-                type="submit"
-                disabled={busy}
-                className="w-full inline-flex items-center justify-center gap-2 py-2.5 text-sm font-semibold text-white bg-[#2563EB] rounded-lg hover:bg-[#1D4ED8] disabled:opacity-60 cursor-pointer"
-              >
-                {busy && <Loader2 className="w-4 h-4 animate-spin" />}
-                Sign In with Email
+                Sign In
               </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setTab('register');
+                  setError('');
+                }}
+                className={`px-4 py-2 text-sm font-medium rounded-md transition-colors cursor-pointer ${
+                  tab === 'register'
+                    ? 'bg-white text-[#102A43] shadow-sm'
+                    : 'text-[#486581] hover:text-[#102A43]'
+                }`}
+              >
+                Patient Registration
+              </button>
+            </div>
+
+            {error && (
+              <div className="mb-5 p-3.5 text-sm text-[#DC2626] bg-[#FEF2F2] border border-[#FECACA] rounded-lg">
+                {error}
+              </div>
+            )}
+            {success && (
+              <div className="mb-5 p-3.5 text-sm text-[#16A34A] bg-[#F0FDF4] border border-[#BBF7D0] rounded-lg">
+                {success}
+              </div>
+            )}
+
+            {tab === 'login' ? (
+              <form onSubmit={handleLogin} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-medium text-[#334E68] mb-1.5">
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    value={loginEmail}
+                    onChange={(e) => setLoginEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    className="w-full px-3.5 py-2.5 text-sm border border-[#BCCCDC] rounded-lg focus:outline-none focus:border-[#2563EB]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-[#334E68] mb-1.5">
+                    Password
+                  </label>
+                  <input
+                    type="password"
+                    required
+                    value={loginPassword}
+                    onChange={(e) => setLoginPassword(e.target.value)}
+                    placeholder="Enter your password"
+                    className="w-full px-3.5 py-2.5 text-sm border border-[#BCCCDC] rounded-lg focus:outline-none focus:border-[#2563EB]"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={busy}
+                  className="btn-care-primary w-full inline-flex items-center justify-center gap-2 py-2.5 text-sm font-semibold text-white rounded-lg disabled:opacity-60 cursor-pointer"
+                >
+                  {busy && <Loader2 className="w-4 h-4 animate-spin" />}
+                  Sign In with Email
+                </button>
 
               <div className="relative my-4 flex items-center">
                 <div className="flex-grow border-t border-[#DCE6F1]" />
@@ -638,7 +639,7 @@ export default function AuthView({
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full inline-flex items-center justify-center gap-2 py-2.5 text-sm font-semibold text-white bg-[#2563EB] rounded-lg hover:bg-[#1D4ED8] disabled:opacity-60 cursor-pointer"
+                className="btn-care-primary w-full inline-flex items-center justify-center gap-2 py-2.5 text-sm font-semibold text-white rounded-lg disabled:opacity-60 cursor-pointer"
               >
                 {busy && <Loader2 className="w-4 h-4 animate-spin" />}
                 Create Patient Account
@@ -646,6 +647,7 @@ export default function AuthView({
             </form>
           )}
         </div>
+      </div>
       </div>
     </div>
   );

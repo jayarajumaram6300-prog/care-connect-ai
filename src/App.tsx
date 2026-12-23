@@ -150,36 +150,36 @@ export default function App() {
         {view === 'contact' && <ContactView />}
       </main>
 
-      <footer className="bg-white border-t border-[#DCE6F1] mt-12">
+      <footer className="bg-care-navy text-white mt-12">
         <div className="max-w-[1200px] mx-auto px-6 py-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <CareNexusLogo size="sm" />
-            <p className="text-xs text-[#627D98] mt-2 max-w-md leading-relaxed">
+            <CareNexusLogo size="sm" theme="dark" />
+            <p className="text-xs text-[#CBD5E1] mt-2 max-w-md leading-relaxed">
               Intelligent Patient Trigger Alert Notification Platform. Informational
               AI triage only — not a clinically validated diagnostic system.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-6 text-xs font-medium text-[#486581]">
-            <button type="button" onClick={() => setView('home')} className="hover:text-[#102A43] cursor-pointer">
+          <div className="flex flex-wrap items-center gap-6 text-xs font-medium text-[#CBD5E1]">
+            <button type="button" onClick={() => setView('home')} className="hover:text-[#5EEAD4] transition-colors cursor-pointer">
               Home
             </button>
-            <button type="button" onClick={() => setView('symptoms')} className="hover:text-[#102A43] cursor-pointer">
+            <button type="button" onClick={() => setView('symptoms')} className="hover:text-[#5EEAD4] transition-colors cursor-pointer">
               Symptom Checker
             </button>
-            <button type="button" onClick={() => setView('alerts')} className="hover:text-[#102A43] cursor-pointer">
+            <button type="button" onClick={() => setView('alerts')} className="hover:text-[#5EEAD4] transition-colors cursor-pointer">
               Emergency Alerts
             </button>
-            <button type="button" onClick={() => setView('doctor')} className="hover:text-[#102A43] cursor-pointer">
+            <button type="button" onClick={() => setView('doctor')} className="hover:text-[#5EEAD4] transition-colors cursor-pointer">
               Doctor Portal
             </button>
-            <button type="button" onClick={() => setView('admin')} className="hover:text-[#102A43] cursor-pointer">
+            <button type="button" onClick={() => setView('admin')} className="hover:text-[#5EEAD4] transition-colors cursor-pointer">
               Admin Console
             </button>
-            <button type="button" onClick={() => setView('contact')} className="hover:text-[#102A43] cursor-pointer">
+            <button type="button" onClick={() => setView('contact')} className="hover:text-[#5EEAD4] transition-colors cursor-pointer">
               Contact Us
             </button>
             {user && (
-              <button type="button" onClick={handleLogout} className="text-[#DC2626] hover:underline cursor-pointer">
+              <button type="button" onClick={handleLogout} className="text-[#FCA5A5] hover:underline cursor-pointer">
                 Sign Out
               </button>
             )}

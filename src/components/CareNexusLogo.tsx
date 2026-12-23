@@ -1,6 +1,7 @@
 interface CareNexusLogoProps {
   size?: 'sm' | 'md' | 'lg';
   showWordmark?: boolean;
+  theme?: 'light' | 'dark';
 }
 
 const SIZE_MAP = {
@@ -12,6 +13,7 @@ const SIZE_MAP = {
 export default function CareNexusLogo({
   size = 'md',
   showWordmark = true,
+  theme = 'light',
 }: CareNexusLogoProps) {
   const s = SIZE_MAP[size];
 
@@ -54,10 +56,12 @@ export default function CareNexusLogo({
 
       {showWordmark && (
         <span
-          className={`${s.text} font-bold tracking-tight text-[#102A43] leading-none`}
+          className={`${s.text} font-bold tracking-tight leading-none ${
+            theme === 'dark' ? 'text-white' : 'text-[#102A43]'
+          }`}
           style={{ fontFamily: 'var(--font-display)' }}
         >
-          Care<span className="text-[#2563EB]">Nexus</span>
+          Care<span className={theme === 'dark' ? 'text-[#2DD4BF]' : 'text-[#2563EB]'}>Nexus</span>
         </span>
       )}
     </span>
